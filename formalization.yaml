@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: Odd-gap orientations in Gale’s Nim
+  description: >-
+    For four-heap Gale’s Nim, fix two unequal positive heaps and complete each
+    third heap to a losing position. If the resulting row eventually pairs
+    addresses at a fixed odd gap, their forward parity is determined by the gap
+    and whether the fixed heaps differ by their least bit. A finite local pattern
+    of the opposite parity forces a longer edge across the same cut.
+  authors:
+    - Jin Xu
+  license: MIT
+  responsible_maintainers:
+    - Jin Xu
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [91A46, 05C70]
+
+sources:
+  - title: Odd-gap orientations and longer crossing edges in Gale’s Nim
+    type: original-proof
+    relationship: other
+    authors: [Jin Xu]
+    location: math/GalesNimOddGapOwnerComplement1320.lean
+    note: The original R1320 argument is included in full for these two statements.
+  - title: Sharp periodic window bounds for symmetric mex sequences and an application to Gale’s Nim
+    type: article
+    id: 10.5281/zenodo.25555710
+    location: https://doi.org/10.5281/zenodo.25555710
+    relationship: background
+    authors: [Jin Xu]
+    note: Background for the original game, symmetric mex rows, and reservation windows.
+
+status:
+  scope: >-
+    The two advertised results preserve the hypotheses and conclusions of R1320.
+    The orientation result assumes an eventual constant odd gap, and the long-edge
+    result assumes an even mature cut and the stated local window pattern.
+    The game and completion are defined from the legal moves in the Challenge.
+    The project covers these local structural statements within the broader periodicity program.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: >-
+        AI agents assisted proof development, the Lean module migration, and
+        assembly of the Comparator project. The development also uses Lean and Mathlib tactics.
+  notes: The research program and scope were set by the author. The declaration and axiom checks are automated.
+
+fidelity:
+  divergences: >-
+    The compared mathematical statements match R1320. The build uses Lean 4.36.0
+    and a reduced proof closure that extracts the needed parity theorem from a larger module.
+
+review:
+  status: mechanically verified locally
+  notes: >-
+    Lean's default kernel, NanoDa, and con-ron accepted the solution export after
+    sandboxed Comparator statement matching and axiom auditing. The stated review
+    is limited to these automated checks.
+
+alignment:
+  namespace: GalesNim
+  statements:
+    - source: R1320 fixed odd-gap orientation
+      lean: GalesNim.actual_odd_gap_owner_orientation1320
+      module: Solution
+      status: proved
+    - source: R1320 local odd-gap profile requires a longer crossing edge
+      lean: GalesNim.actual_odd_gap_profile_requires_long_crossing1320
+      module: Solution
+      status: proved

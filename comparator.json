@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GalesNim.move_decreases_mass",
+    "GalesNim.completion_exists",
+    "GalesNim.actual_odd_gap_owner_orientation1320",
+    "GalesNim.actual_odd_gap_profile_requires_long_crossing1320"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
